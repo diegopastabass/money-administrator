@@ -1,0 +1,45 @@
+{% extends 'base.html' %} {% block content %}
+<h3>Balance Mensual</h3>
+
+<form method="POST" class="row g-3 mb-4">
+  <div class="col-auto">
+    <select name="mes" class="form-select">
+      <option value="1">Enero</option>
+      <option value="2">Febrero</option>
+      <option value="3">Marzo</option>
+      <option value="4">Abril</option>
+      <option value="5">Mayo</option>
+      <option value="6">Junio</option>
+      <option value="7">Julio</option>
+      <option value="8">Agosto</option>
+      <option value="9">Septiembre</option>
+      <option value="10">Octubre</option>
+      <option value="11">Noviembre</option>
+      <option value="12">Diciembre</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary mb-3">Filtrar</button>
+  </div>
+</form>
+
+{% if movimientos is not none %}
+<div class="alert alert-info">
+  Balance del mes: <strong>${{ balance }}</strong>
+</div>
+<ul class="list-group">
+  {% for m in movimientos %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ m.fecha }}</strong>
+      <small class="text-muted ms-2">{{ m.comentario }}</small>
+    </div>
+    <span
+      class="badge {{ 'bg-success' if m.tipo == '+' else 'bg-danger' }} rounded-pill"
+    >
+      {{ m.tipo }} {{ m.monto }}
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %} {% endblock %}

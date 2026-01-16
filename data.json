@@ -1,0 +1,44 @@
+{
+    "15-01-26": [
+        {
+            "monto": 529000.0,
+            "tipo": "+",
+            "comentario": "Retiro Sueldo"
+        },
+        {
+            "monto": 10990.0,
+            "tipo": "-",
+            "comentario": "Cubo Rubik"
+        },
+        {
+            "monto": 23990.0,
+            "tipo": "-",
+            "comentario": "Creatina"
+        },
+        {
+            "monto": 34990.0,
+            "tipo": "-",
+            "comentario": "Gimnasio"
+        },
+        {
+            "monto": 2990.0,
+            "tipo": "-",
+            "comentario": "Caf\u00e9"
+        },
+        {
+            "monto": 24000.0,
+            "tipo": "-",
+            "comentario": "Zaza"
+        },
+        {
+            "monto": 5000.0,
+            "tipo": "+",
+            "comentario": "Me encontr\u00e9 5k ctmarreeeee"
+        },
+        {
+            "monto": 2990.0,
+            "tipo": "-",
+            "comentario": "Muffin"
+        }
+    ]
+}

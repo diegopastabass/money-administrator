@@ -1,0 +1,25 @@
+{% extends 'base.html' %} {% block content %}
+<h3>Balance Actual</h3>
+<div class="alert alert-primary">Total: <strong>${{ total }}</strong></div>
+
+<h5>Últimos 10 movimientos</h5>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Monto</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in movimientos %}
+    <tr class="{{ 'table-success' if m.tipo == '+' else 'table-danger' }}">
+      <td>{{ m.fecha }}</td>
+      <td>{{ m.monto }}</td>
+      <td>{{ m.tipo }}</td>
+      <td>{{ m.comentario }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

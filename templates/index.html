@@ -1,0 +1,15 @@
+{% extends 'base.html' %} {% block content %}
+<div class="card text-center">
+  <div class="card-header">Finanzas Personales</div>
+  <div class="card-body">
+    <h1 class="display-4">${{ balance }}</h1>
+    <p class="lead">Balance Global Actual</p>
+    <hr />
+    <div class="d-grid gap-2">
+      <a href="/balance" class="btn btn-primary">Ver Balance Detallado</a>
+      <a href="/mensual" class="btn btn-info text-white">Ver Balance Mensual</a>
+      <a href="/agregar" class="btn btn-success">Ingresar Monto (+/-)</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
