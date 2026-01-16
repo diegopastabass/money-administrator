@@ -6,7 +6,6 @@ from flask import Flask, render_template, request, redirect, url_for
 app = Flask(__name__)
 DB_FILE = 'data.json'
 
-# --- MANEJO DE DATOS ---
 
 def cargar_datos():
     if not os.path.exists(DB_FILE):
@@ -42,7 +41,7 @@ def obtener_ultimos_movimientos(data):
     'dt': dt, 
     'monto': t['monto'], 
     'tipo': t['tipo'], 
-    'comentario': t.get('comentario', '') # Usa .get para evitar errores si no existe
+    'comentario': t.get('comentario', '') 
 })
     
     todos.sort(key=lambda x: x['dt'], reverse=True)
@@ -69,8 +68,6 @@ def obtener_movimientos_mes(data, mes_num):
 })
     
     return movimientos, balance_mes
-
-# --- RUTAS ---
 
 @app.route('/')
 def index():
@@ -104,9 +101,8 @@ def agregar():
         monto = float(request.form.get('monto'))
         tipo = request.form.get('tipo')
         fecha = request.form.get('fecha') or datetime.now().strftime("%d-%m-%y")
-        comentario = request.form.get('comentario') or "" # <--- NUEVO
+        comentario = request.form.get('comentario') or "" 
         
-        # (Lógica de formato de fecha igual que antes...)
         if '-' in fecha and len(fecha.split('-')[0]) == 4:
             obj_date = datetime.strptime(fecha, "%Y-%m-%d")
             fecha = obj_date.strftime("%d-%m-%y")
